@@ -1,0 +1,97 @@
+/* 잠항 시퀀스: 바다 영상 · 조종석 · 벡터 HUD 세 겹. styles.css 다음에 불러온다. */
+@font-face{font-family:SumbiHUD;font-weight:300;font-display:swap;src:local('Pretendard Light'),url('assets/fonts/Pretendard-Light.otf') format('opentype')}
+@font-face{font-family:SumbiHUD;font-weight:400;font-display:swap;src:local('Pretendard Regular'),local('Pretendard'),url('assets/fonts/Pretendard-Regular.otf') format('opentype')}
+@font-face{font-family:SumbiHUD;font-weight:600;font-display:swap;src:local('Pretendard SemiBold'),url('assets/fonts/Pretendard-SemiBold.otf') format('opentype')}
+.dive-seq{--tone:#7cf2d2;--amber:#ffc062;--coral:#ff8466}
+.dive-seq .ds-track{height:calc(var(--steps) * 110vh + 100vh);height:calc(var(--steps) * 110svh + 100svh)}
+/* 16:9 무대를 아래쪽 기준으로 화면에 꽉 채움 → 조종기 화면이 잘리지 않음 */
+.ds-fit{position:absolute;left:50%;bottom:0;width:max(100vw,177.78vh);width:max(100vw,177.78svh);aspect-ratio:16/9;transform:translateX(-50%);overflow:hidden}
+.ds-ocean{position:absolute;inset:0;transform-origin:50% 42.22%;will-change:transform,filter}
+.ds-ocean video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:url('assets/cockpit-plate.webp') center/cover}
+.ds-reef,.ds-hud{position:absolute;inset:0;width:100%;height:100%}
+.ds-reef path{fill:none;stroke:var(--amber);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.ds-reef .reef-glow{stroke-width:14;opacity:.2}
+.ds-reef .reef-line{stroke-width:3}
+.ds-depthtint{position:absolute;inset:0;background:#010b14;opacity:0}
+.ds-cockpit{position:absolute;inset:-1%;width:102%;height:102%;max-width:none;will-change:transform}
+.ds-hud{font-family:SumbiHUD,Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;fill:#eef8fa;will-change:transform;overflow:visible}
+.ds-hud text{font-weight:400;font-variant-numeric:tabular-nums}
+.ds-hud .num{font-weight:300;letter-spacing:-.02em}
+.ds-hud .b,.ds-hud .num.b{font-weight:600}
+.ds-hud .mid{text-anchor:middle}.ds-hud .end{text-anchor:end}
+.ds-hud .t-13,.ds-hud .t-13 text{font-size:13px}.ds-hud .t-15{font-size:15px}.ds-hud .t-17,.ds-hud .t-17 text{font-size:17px}.ds-hud .t-18{font-size:18px;letter-spacing:0}.ds-hud .t-19{font-size:19px}.ds-hud .t-20{font-size:20px}.ds-hud .t-22{font-size:22px}.ds-hud .t-30{font-size:30px}
+.ds-hud .n-26{font-size:26px}.ds-hud .n-40{font-size:42px}.ds-hud .n-44{font-size:44px}.ds-hud .n-84{font-size:86px}.ds-hud .n-132{font-size:136px}
+.ds-hud .soft{fill:#d3e5ea}.ds-hud .dim,.ds-hud .dim text{fill:#b4ccd4}
+.ds-hud .note{fill:#d3e5ea;font-weight:400}
+.ds-hud .hair{fill:none;stroke:#e4f4f8;stroke-opacity:.36;stroke-width:1}
+.halo-track{fill:none;stroke:#e4f4f8;stroke-opacity:.26;stroke-width:1.5}
+.halo-line,.halo-glow{fill:none;stroke:var(--tone);stroke-linecap:round}
+.halo-line{stroke-width:4}.halo-glow{stroke-width:16;opacity:.16}
+.halo-ring{fill:var(--tone)}.halo-core{fill:#fff}
+.halo-ping{fill:none;stroke:var(--tone);stroke-width:1.5;opacity:0}
+.depth-run{fill:none;stroke:#9fe8ff;stroke-width:3;stroke-linecap:round}
+.depth-mark{fill:var(--tone)}
+.depth-target circle{fill:#04141e88;stroke:#9fe8ff;stroke-width:2}.depth-target text{fill:#9fe8ff}
+.depth-sub{fill:var(--tone)}
+.h-pill rect{fill:var(--amber)}.h-pill path,.h-pill circle,.h-pill text{fill:#1a1206}
+.h-pill .pill-mark{fill:none;stroke:var(--amber);stroke-width:2.4;stroke-linecap:round}
+.h-pill-warning rect{fill:var(--coral)}.h-pill-warning path,.h-pill-warning circle,.h-pill-warning text{fill:#220a04}.h-pill-warning .pill-mark{stroke:var(--coral)}
+.h-tag path{stroke:var(--amber);stroke-width:1.5}.h-tag circle{fill:var(--amber)}.h-tag rect{fill:#120d04d9;stroke:var(--amber);stroke-width:1.5}.h-tag text{fill:var(--amber)}
+.warn-card{fill:#0a0e14;fill-opacity:.84;stroke:var(--coral);stroke-opacity:.75;stroke-width:1.5}
+.center-warn{fill:var(--coral)}
+.sonar-card{fill:#140e04;fill-opacity:.72;stroke:var(--amber);stroke-width:1.5}
+.ds-hud .sonar{transition:fill .3s}
+.h-chevrons path{fill:none;stroke:var(--coral);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;animation:hud-chev 1.5s ease-in-out infinite}
+.h-chevrons path:nth-child(2){animation-delay:.18s}.h-chevrons path:nth-child(3){animation-delay:.36s}
+@keyframes hud-chev{0%,100%{opacity:.18}40%{opacity:1}}
+.h-mini .bar-bg{fill:#ffffff26}.h-mini .bar{fill:#9fe8ff}.h-mini .sky{fill:#9fe8ff}.h-mini .mint{fill:#7cf2d2}.h-mini .amber-t{fill:var(--amber)}.h-mini .ink{fill:#1c0b05}
+.h-mini .chips rect{fill:#ffffff14}.h-mini .chips rect.on{fill:#7cf2d233}
+.h-mini .mini-head{fill:var(--amber)}.h-mini .mini-full{fill:var(--coral)}.h-mini .hold-bg{fill:#1c0b0538}.h-mini .hold-bar{fill:#1c0b05}
+/* 화면 전체 상태 신호: 네온 이중 테두리 대신 가장자리 빛 하나 */
+.ds-fx::after{display:none}
+.dive-seq .ds-fx{background:linear-gradient(#04141e 0,#04141e00 15%),radial-gradient(ellipse 85% 80% at 50% 45%,transparent 60%,#020b1180 100%)}
+.ds-alert{position:absolute;inset:0;pointer-events:none;--a:#ff8466;opacity:0;box-shadow:inset 0 0 0 4px var(--a),inset 0 0 170px 0 color-mix(in srgb,var(--a) 50%,transparent)}
+.ds-alert.is-caution{--a:#ffc062;box-shadow:inset -190px 0 190px -110px #ffc06299}
+/* 설명: 시야를 가리지 않도록 조종석 어두운 면 위, 조종기 좌우로 배치 */
+.dive-seq .ds-captions{left:0;right:0;bottom:0;width:auto;height:0}
+.dive-seq .ds-captions::before{content:"";position:absolute;left:0;right:0;bottom:0;height:190px;background:linear-gradient(90deg,#04141ef2 0,#04141ecc 26%,#04141e00 42%,#04141e00 58%,#04141ecc 74%,#04141ef2 100%);-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}
+.dive-seq .ds-cap{left:48px;right:48px;bottom:26px;width:auto;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;display:flex;justify-content:space-between;align-items:flex-end}
+.dive-seq .ds-cap{transition:opacity .22s,transform .22s}.dive-seq .ds-cap.is-on{transition:opacity .45s .2s,transform .45s .2s}
+.dive-seq .ds-cap>div:first-child,.dive-seq .ds-flow,.dive-seq .ds-hold{width:min(370px,27vw)}
+.dive-seq .ds-cap .kicker{margin-bottom:6px}
+.dive-seq .ds-cap h3{font-size:clamp(17px,1.5vw,22px);margin-bottom:4px;word-break:keep-all}
+.dive-seq .ds-cap>div>p:not(.kicker){font-size:14px;line-height:1.65;color:#c6d9e1;word-break:keep-all}
+.dive-seq .ds-flow{margin:0;padding:0;border:0;gap:4px}
+.dive-seq .ds-flow li{word-break:keep-all}
+.dive-seq .ds-hold{margin:0}
+.dive-seq .ds-rail{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:0 1px 6px #001018;color:#ffffff8c}
+.dive-seq .ds-hint{bottom:190px}
+@media(max-width:1100px){.dive-seq .ds-flow{display:none}.dive-seq .ds-cap>div:first-child{width:30vw}.dive-seq .ds-cap>div>p:not(.kicker){display:none}}
+@media(max-width:760px){
+.ds-fit{width:100%}
+.dive-seq .ds-captions{left:auto;right:auto;bottom:auto;height:230px;margin:16px 20px 0}
+.dive-seq .ds-captions::before{display:none}
+.dive-seq .ds-cap{left:0;right:0;top:0;bottom:auto;display:block}
+.dive-seq .ds-cap>div:first-child,.dive-seq .ds-flow,.dive-seq .ds-hold{width:auto}
+.dive-seq .ds-cap h3{font-size:20px}
+.dive-seq .ds-cap>div>p:not(.kicker){display:block}
+.dive-seq .ds-flow{display:grid;margin-top:12px}
+.dive-seq .ds-hold{margin-top:14px}
+/* 좁은 화면: 보조 글자를 줄이지 않고 핵심 수치만 남김 */
+.ds-hud .h-inst,.ds-hud .h-mini,.ds-hud .center-sub,.ds-hud .depth-sub2,.ds-hud .h-status{display:none}
+.ds-hud .h-pill,.ds-hud .h-tag,.ds-hud .warn-copy{display:none}
+.ds-hud .t-18,.ds-hud .center-label,.ds-hud .depth-sub{font-size:32px}
+.ds-alert{box-shadow:inset 0 0 0 2px var(--a),inset 0 0 60px 0 color-mix(in srgb,var(--a) 50%,transparent)}
+}
+/* 12/01 성능: 매 프레임 filter 값을 바꾸면 화면 전체를 다시 그림 → 필터는 고정하고, 덮개 레이어의 opacity만 바꿈(합성만 일어남) */
+.ds-ocean{will-change:transform}
+.ds-ocean video{filter:brightness(1.28)}
+/* 장면별 바다 영상 4개: 보이는 것만 opacity 1, 바뀔 때 0.9초 크로스페이드 */
+.ds-clip{opacity:0;transition:opacity .9s ease;will-change:opacity}
+.ds-clip.is-on{opacity:1}
+.ds-dim,.ds-depthtint{position:absolute;inset:0;background:#010b14;opacity:0;pointer-events:none;will-change:opacity}
+.ds-cockpit-shade{filter:brightness(0);opacity:0;pointer-events:none;will-change:transform,opacity}
+.ds-alert{will-change:opacity}
+@media(prefers-reduced-motion:reduce){.ds-hud .sonar{transition:fill .3s}
+.h-chevrons path{animation:none;opacity:1}}
+@media print{.ds-fit{position:relative;left:0;width:100%;transform:none}.ds-alert{display:none}}

@@ -1,0 +1,8 @@
+# 사이트에서 쓰지 않는 예전 자산 (GitHub에 올리지 않음)
+assets/hud_ascent.webp
+assets/hud_caution.webp
+assets/hud_descent.webp
+assets/hud_explore.webp
+assets/hud_warning_on.webp
+assets/mobile_*.svg
+assets/sumbi-*.woff

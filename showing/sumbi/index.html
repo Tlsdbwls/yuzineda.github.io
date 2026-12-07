@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04141e">
+<meta name="description" content="SUMBI — 관광 잠수정 조종사를 위한 HUD, 조종기, 잠항 기록 앱.">
+<title>SUMBI — 잠수정 HUD와 잠항 기록 앱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@200;300;400&family=Lexend:wght@200;300;400&family=Noto+Sans+KR:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="dive.css">
+<link rel="stylesheet" href="surface.css">
+</head>
+<body>
+<!-- 이 파일이 페이지 원본입니다. build_page.py 가 아래 두 자리표시를 dive_seq.html / phone_seq.html 로 채워 dist/index.html 을 만듭니다. -->
+<a class="skip" href="#overview">본문으로 이동</a>
+<header class="topbar">
+<a href="#top" class="wordmark" aria-label="SUMBI 맨 위로">SUMBI</a>
+<nav aria-label="주요 구간"><a href="#overview"><i>01</i>프로젝트</a><a href="#system"><i>02</i>설계</a><a href="#experience"><i>03</i>HUD</a><a href="#mobile"><i>04</i>모바일</a></nav>
+<div class="gauge" role="progressbar" aria-label="남은 잠항 게이지" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span class="gauge-track"><i class="gauge-fill"></i></span><b class="gauge-num">100%</b></div>
+</header>
+<main id="top">
+
+<section class="hero">
+<div class="hero-light"></div>
+<div class="hero-top"><span>SUBMERSIBLE GUI DESIGN</span><span>SHIN YUJIN · INTERACTION DESIGN</span></div>
+<div class="hero-content">
+<h1>SUMBI</h1>
+<h2>관광 잠수정 조종사를 위한<br>HUD와 잠항 기록 앱</h2>
+</div>
+<div class="hero-bottom"><a href="#overview">SCROLL <span>↓</span></a></div>
+</section>
+
+<!-- 01 프로젝트 -->
+<section id="overview" class="g-sec">
+<div class="g-head g-w">
+<p class="g-no"><b>01</b>프로젝트</p>
+<div class="g-lead">
+<p>SUMBI의 잠수정은 앞이 투명한 구형 돔입니다. 승객이 바다를 보러 타는 배라서, 조종에 필요한 숫자를 돔에 잔뜩 띄우면 정작 바다가 가려집니다.</p>
+<p>잠항 중에 어떤 정보를 어디에, 얼마나 띄울지 정하고, 물 밖으로 나온 뒤 휴대폰으로 그날 기록을 보는 앱까지 만들었습니다.</p>
+</div>
+</div>
+<dl class="g-meta g-w">
+<div><dt>사용자</dt><dd>관광·탐사 잠수정 조종사<br>(승객 2–4명 동승)</dd></div>
+<div><dt>환경</dt><dd>수심 100–300m<br>어둡고 시야가 좁음</dd></div>
+<div><dt>범위</dt><dd>빛의 링, 전면 HUD, 조종기<br>기록 앱 SUMBI LOG</dd></div>
+<div><dt>역할</dt><dd>신유진<br>인터랙션 디자인</dd></div>
+</dl>
+<div class="g-grid g-w">
+<figure class="g-tile g-full g-tall">
+<img src="assets/still/view-explore.webp" alt="조종석에서 본 앞 유리 너머의 바다. 물고기 떼와 암초가 보인다." width="1920" height="1080" loading="lazy">
+<figcaption><b>01</b>조종석에서 본 앞 유리. HUD는 이 풍경 위에 올라갑니다.</figcaption>
+</figure>
+<figure class="g-tile g-pad">
+<img src="assets/submersible.png" alt="투명한 구형 조종석을 가진 잠수정. 기존 프로젝트의 기기 참고 이미지." width="1536" height="1024" loading="lazy">
+<figcaption><b>02</b>투명 구형 조종석과 전용 조종기 (기기 참고 이미지)</figcaption>
+</figure>
+<figure class="g-tile">
+<img src="assets/still/view-reef.webp" alt="수심이 깊어지며 어두워진 바다와 암초." width="1920" height="1080" loading="lazy">
+<figcaption><b>03</b>깊이 내려갈수록 어둡고, 암초는 가까이 와야 보입니다.</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- 02 설계 -->
+<section id="system" class="g-sec">
+<div class="g-head g-w">
+<p class="g-no"><b>02</b>설계</p>
+<div class="g-lead">
+<p>정보를 한 화면에 모으면 조종사는 바다 대신 화면을 봅니다. 그래서 정보를 받아들이는 방식에 따라 세 곳으로 나눴습니다.</p>
+<p class="g-sub">곁눈으로 알아채면 되는 건 머리 위 빛의 링에, 읽어야 하는 숫자는 눈앞 HUD에, 눌러야 하는 건 손에 쥔 조종기에 둡니다. 앞 유리 가운데는 비워 둡니다.</p>
+</div>
+</div>
+<div class="g-grid g-w">
+<figure class="g-tile g-full">
+<button class="zoom" data-image="assets/hud_explore_v2.webp" data-caption="탐사 HUD. 수심 150m, 남은 잠항 시간 1시간 51분, 방위 045도." aria-label="탐사 HUD. 수심 150m, 남은 잠항 시간 1시간 51분, 방위 045도. 확대"><img src="assets/hud_explore_v2.webp" alt="탐사 HUD. 수심 150m, 남은 잠항 시간 1시간 51분, 방위 045도." width="2560" height="1440" loading="lazy"><span class="expand" aria-hidden="true">↗</span></button>
+<ol class="g-keys">
+<li><b>1</b>빛의 링<span>남은 시간만큼 줄어듭니다</span></li>
+<li><b>2</b>남은 시간<span>가장 먼저, 가장 크게</span></li>
+<li><b>3</b>수심 · 보조 계기<span>시야 양옆으로</span></li>
+</ol>
+</figure>
+<figure class="g-tile g-board">
+<div class="structure-board">
+<div class="halo-wire"><span>A — 빛의 링 / 주변 시야</span><i></i></div>
+<div class="hud-wire">
+<div><span>심도</span><strong>150<small>m</small></strong></div>
+<div class="wire-primary"><span>남은 잠항 시간</span><strong>1:51</strong><small>B — HUD / 눈높이</small></div>
+<div><span>방위 · 자세 · 소나</span><strong class="wire-secondary">045°<br>+2° / 31m</strong></div>
+</div>
+<p class="clear-view">비워 둔 자리</p>
+<div class="controller-wire"><span>C — 조종기</span><p>지금 할 일 + 상세 조작</p><small>화면과 떨어진 상승 버튼</small></div>
+</div>
+<figcaption><b>04</b>앞 유리 구역. 먼저 볼 것은 남은 시간과 수심, 상황에 따라 방위·자세·소나, 필요할 때 산소·배터리·CO₂.</figcaption>
+</figure>
+<figure class="g-tile g-pad">
+<button class="zoom" data-image="assets/controller.png" data-caption="SUMBI 전용 조종기. 심도 유지 ON 상태와 모드 버튼." aria-label="SUMBI 전용 조종기. 심도 유지 ON 상태와 모드 버튼. 확대"><img src="assets/controller.png" alt="SUMBI 전용 조종기. 심도 유지 ON 상태와 모드 버튼." width="1127" height="713" loading="lazy"><span class="expand" aria-hidden="true">↗</span></button>
+<figcaption><b>05</b>조종기. 단계마다 지금 눌러야 할 것만 띄우고, 테두리 색은 HUD와 맞춥니다. 상승은 화면 밖 물리 버튼으로 뺐습니다.</figcaption>
+</figure>
+</div>
+
+<div class="g-head g-w g-head-2">
+<p class="g-no"><b>—</b>색과 글자</p>
+<div class="g-lead">
+<p>색은 네 가지. 꾸미는 데는 쓰지 않고 상태를 나눌 때만 씁니다. HUD와 모바일 앱이 같은 색을 씁니다.</p>
+</div>
+</div>
+<div class="g-grid g-w">
+<div class="g-tile g-full g-palette">
+<div style="--sw:#7CF2D2"><strong>Breath Mint</strong><span>일반 · 남은 시간</span><code>#7CF2D2</code></div>
+<div style="--sw:#9FE8FF"><strong>Depth Sky</strong><span>수심 · 하강 · 상승</span><code>#9FE8FF</code></div>
+<div style="--sw:#FFC062"><strong>Caution Amber</strong><span>장애물 · 주의</span><code>#FFC062</code></div>
+<div style="--sw:#FF8466"><strong>Ascend Coral</strong><span>시간 경고 · 상승 권고</span><code>#FF8466</code></div>
+</div>
+<div class="g-tile g-type">
+<p class="g-num">150<span>m</span></p>
+<p class="g-cap">숫자는 크게, 단위는 바로 옆에 작게. HUD 숫자 서체는 Inter Thin.</p>
+</div>
+<div class="g-tile g-type">
+<p class="g-kr">남은 잠항 시간</p>
+<div class="icon-samples" id="icon-samples"></div>
+<p class="g-cap">라벨은 Noto Sans KR. 모바일 아이콘은 단색, 같은 선 굵기, 익숙한 모양으로.</p>
+</div>
+</div>
+</section>
+
+<section class="dive-transition">
+<div>
+<h2>수심 150m까지 내려가 봅니다.</h2>
+<p>스크롤하면 하강부터 상승까지 이어집니다.</p>
+</div>
+</section>
+<section class="dive-seq" id="live-dive" aria-label="스크롤로 따라가는 한 번의 잠항" style="--steps:6">
+<!-- 세 겹 구조: ds-ocean(움직이는 바다 영상) → ds-cockpit(조종석, 고정) → ds-hud(벡터 HUD).
+     영상 교체: assets/video/cockpit-loop.mp4 만 같은 이름으로 바꾸면 된다. 움직임과 수치는 dive.js 의 키프레임에서 고친다. -->
+<div class="ds-track"><div class="ds-stage" data-state="cockpit">
+<div class="ds-scene"><div class="ds-fit">
+<div class="ds-ocean">
+<video class="ds-clip" data-clip="reef" poster="assets/cockpit-plate.webp" data-src="assets/video/dive-reef.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video><video class="ds-clip" data-clip="descent" poster="assets/cockpit-plate.webp" data-src="assets/video/dive-descent.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video><video class="ds-clip" data-clip="explore" poster="assets/cockpit-plate.webp" data-src="assets/video/dive-explore.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video><video class="ds-clip" data-clip="ascent" poster="assets/cockpit-plate.webp" data-src="assets/video/dive-ascent.mp4" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+<svg class="ds-reef" viewBox="0 0 1600 900" aria-hidden="true"><path class="reef-glow" pathLength="1"/><path class="reef-line" pathLength="1"/></svg>
+</div>
+<div class="ds-dim" aria-hidden="true"></div><div class="ds-depthtint" aria-hidden="true"></div>
+<canvas class="ds-snow" aria-hidden="true"></canvas>
+<img class="ds-cockpit" src="assets/cockpit-front.webp" alt="" width="1600" height="900"><img class="ds-cockpit ds-cockpit-shade" src="assets/cockpit-front.webp" alt="" width="1600" height="900">
+<svg class="ds-hud" viewBox="0 0 1600 900" role="img" aria-label="잠항 HUD. 하강 64m에서 탐사 150m, 전방 암초 12m 주의, 남은 시간 18분 경고, 84m 상승까지 스크롤에 따라 이어집니다.">
+<defs><radialGradient id="hud-scrim"><stop offset="0" stop-color="#021019" stop-opacity=".58"/><stop offset="1" stop-color="#021019" stop-opacity="0"/></radialGradient></defs>
+<g class="h-scrims"><ellipse cx="390" cy="515" rx="300" ry="190" fill="url(#hud-scrim)"/><ellipse cx="800" cy="560" rx="300" ry="160" fill="url(#hud-scrim)"/><ellipse cx="1280" cy="520" rx="280" ry="200" fill="url(#hud-scrim)"/></g>
+<g class="h-halo"><path class="halo-track" d="M83 296Q798 38 1513 296"/><path class="halo-glow"/><path class="halo-line"/><g class="halo-dot"><circle class="halo-ping" r="26"/><circle class="halo-ring" r="10"/><circle class="halo-core" r="4"/></g></g>
+<g class="h-status"><text class="t-20 mid" x="800" y="216"></text></g>
+<g class="h-pill h-pill-caution"><rect x="628" y="196" width="344" height="44" rx="22"/><path d="M660 206l14 24h-28z"/><path class="pill-mark" d="M660 214v8m0 3.4v.2"/><text class="mid t-20 b" x="814" y="225">장애물 <tspan data-n="pillDist">12</tspan> m · 왼쪽으로 회피</text></g>
+<g class="h-pill h-pill-warning"><rect x="634" y="196" width="332" height="44" rx="22"/><circle cx="662" cy="218" r="11"/><path class="pill-mark" d="M662 212v7m0 4.2v.2"/><text class="mid t-20 b" x="814" y="225">잔여 20분 미만 · 지금 상승</text></g>
+<g class="h-depth">
+<path class="hair" d="M262 391V645M262 391h9M262 475.5h9M262 560h9M262 645h9"/>
+<g class="t-17 end dim"><text x="248" y="397">0</text><text x="248" y="481">100</text><text x="248" y="566">200</text><text x="248" y="651">300</text></g>
+<path class="depth-run"/>
+<g class="depth-target"><circle cx="262" cy="517.7" r="7"/><text class="t-17 end" x="248" y="523">목표</text></g>
+<circle class="depth-mark" cx="262" r="8.5"/>
+<g class="depth-block"><text class="t-18 soft" x="306" y="441">심도</text><text class="num n-84" x="302" y="520"><tspan data-n="depth">150</tspan><tspan class="n-44" dx="12">m</tspan><tspan class="n-44 depth-arrow" dx="14"></tspan></text><text class="t-20 depth-sub" x="306" y="556"></text><text class="t-18 soft depth-sub2" x="306" y="584"></text></g>
+</g>
+<g class="h-center">
+<rect class="warn-card" x="535" y="425" width="530" height="293" rx="22"/>
+<text class="t-20 mid soft center-label" x="800" y="482"></text>
+<text class="num n-132 mid center-num" x="800" y="604"></text>
+<text class="num n-132 mid b center-warn" x="800" y="598"></text>
+<text class="t-19 mid center-sub" x="800" y="640"></text>
+<g class="warn-copy"><text class="t-30 mid b" x="800" y="654">지금 상승을 시작하세요</text><text class="t-19 mid soft" x="800" y="688">조종기 오른쪽 상승 버튼을 2초 누르세요</text></g>
+</g>
+<g class="h-chevrons"><path d="M766 392l34-31 34 31"/><path d="M766 358l34-31 34 31"/><path d="M766 324l34-31 34 31"/></g>
+<g class="h-inst">
+<path class="hair" d="M1154 470H1403M1154 557H1403"/>
+<g><text class="t-18 soft" x="1155" y="409">방위</text><text class="num n-40" x="1153" y="450"><tspan data-n="heading"></tspan><tspan class="t-18 note heading-note" dx="14"></tspan></text></g>
+<g><text class="t-18 soft" x="1155" y="496">자세</text><text class="num n-40" x="1153" y="537"><tspan data-n="pitch"></tspan><tspan class="t-18 note pitch-note" dx="14"></tspan></text></g>
+<rect class="sonar-card" x="1136" y="564" width="268" height="84" rx="10"/>
+<g class="sonar"><text class="t-18 soft sonar-label" x="1155" y="590"></text><text class="num n-40" x="1153" y="630"><tspan data-n="sonar"></tspan><tspan class="t-18 note sonar-note" dx="14"></tspan></text></g>
+</g>
+<g class="h-tag"><path d="M-58 0H-6"/><circle r="5"/><rect x="-178" y="-20" width="118" height="40" rx="8"/><text class="t-20 mid b" x="-119" y="7">암초 <tspan data-n="tagDist">12</tspan> m</text></g>
+<g class="h-mini" transform="translate(723 782)">
+<g data-mini="descent"><text class="t-15 b sky" x="12" y="27">하강 중</text><text class="num n-26" x="12" y="59">0.6 m/s ↓</text><rect class="bar-bg" x="12" y="72" width="154" height="4" rx="2"/><rect class="bar mini-descent-bar" x="12" y="72" height="4" rx="2"/><text class="t-13" x="12" y="96"></text></g>
+<g data-mini="explore"><g class="chips"><rect class="on" x="10" y="12" width="36" height="24" rx="4"/><rect x="51" y="12" width="36" height="24" rx="4"/><rect x="92" y="12" width="36" height="24" rx="4"/><rect x="133" y="12" width="36" height="24" rx="4"/><g class="t-13 mid"><text class="mint" x="28" y="29">심도</text><text x="69" y="29">방위</text><text x="110" y="29">조명</text><text x="151" y="29">기록</text></g></g><text class="t-17 b mint" x="12" y="66">심도 유지 ON</text><text class="t-13" x="12" y="92">150 m 고정 · 방위 045°</text></g>
+<g data-mini="caution"><rect class="mini-head" x="0" y="0" width="178" height="26"/><text class="t-13 b ink" x="12" y="18">주의</text><text class="t-18 b amber-t" x="12" y="56">← 왼쪽으로 회피</text><text class="t-13" x="12" y="88">암초 <tspan data-n="miniDist">12</tspan> m · 정면 우측</text></g>
+<g data-mini="warning"><rect class="mini-full" x="0" y="0" width="178" height="111" rx="5"/><text class="t-22 b mid ink" x="89" y="50">지금 상승</text><text class="t-13 mid ink" x="89" y="74">상승 버튼을 2초 누르세요</text><rect class="hold-bg" x="14" y="89" width="150" height="5" rx="2.5"/><rect class="hold-bar" x="14" y="89" height="5" rx="2.5"/></g>
+<g data-mini="ascent"><text class="t-15 b sky" x="12" y="27">상승 중</text><text class="num n-26" x="12" y="59"><tspan data-n="miniDepth">84</tspan> m ↑</text><rect class="bar-bg" x="12" y="72" width="154" height="4" rx="2"/><rect class="bar mini-ascent-bar" x="12" y="72" height="4" rx="2"/><text class="t-13" x="12" y="96"></text></g>
+</g>
+</svg>
+</div><div class="ds-fx" aria-hidden="true"></div><div class="ds-alert" aria-hidden="true"></div></div>
+<ol class="ds-rail" aria-hidden="true"><li data-state="cockpit">시야</li><li data-state="descent">하강</li><li data-state="explore">탐사</li><li data-state="caution">주의</li><li data-state="warning">경고</li><li data-state="ascent">상승</li></ol>
+<div class="ds-captions">
+<article class="ds-cap" data-state="cockpit"><div><p class="kicker">LIVE DIVE — 00</p><h3>HUD가 켜지기 전의 앞 유리.</h3><p>이 풍경을 최대한 가리지 않는 게 목표였습니다. 스크롤을 내리면 잠항이 시작됩니다.</p></div></article>
+<article class="ds-cap" data-state="descent"><div><p class="kicker">01 — DESCENT</p><h3>목표 수심을 향해 내려갑니다.</h3><p>현재 수심과 목표 수심을 함께 확인합니다.</p></div><ol class="ds-flow"><li><span>행동 · 조건</span>조종기에서 하강 시작</li><li><span>화면 변화</span>현재·목표 수심을 표시</li><li><span>결과</span>목표 수심 도달 후 탐사 상태 확인</li></ol></article>
+<article class="ds-cap" data-state="explore"><div><p class="kicker">02 — EXPLORE</p><h3>탐사 중에는 남은 시간을 가장 크게.</h3><p>다른 정보보다 먼저 읽혀야 하기 때문입니다. 수심과 보조 계기는 시야 양옆에 두었습니다.</p></div></article>
+<article class="ds-cap" data-state="caution"><div><p class="kicker">03 — CAUTION</p><h3>경고는 암초 바로 옆에.</h3><p>암초 윤곽에 거리를 붙여서, 어디를 피해야 하는지 바로 보이게 했습니다.</p></div><ol class="ds-flow"><li><span>행동 · 조건</span>전방 암초가 가까워짐</li><li><span>화면 변화</span>암초 윤곽·거리·회피 방향 표시</li><li><span>결과</span>조종사가 방향을 조정하며 통과</li></ol></article>
+<article class="ds-cap" data-state="warning"><div><p class="kicker">04 — WARNING</p><h3>시간이 다 되면 확실하게 알립니다.</h3><p>남은 시간이 20분 아래로 내려가면 화면이 코랄색으로 바뀝니다. 따로 떨어진 상승 버튼을 2초 누르면 올라가기 시작합니다.</p></div><div class="ds-hold"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22"/><circle class="ds-hold-fill" cx="27" cy="27" r="22"/></svg><div><b>0.0초</b><span>물리 상승 버튼 2초 누르기</span></div></div></article>
+<article class="ds-cap" data-state="ascent"><div><p class="kicker">05 — ASCENT</p><h3>이제 수면으로 올라갑니다.</h3><p>상승 중에는 현재 수심과 수면까지 걸리는 시간을 보여줍니다. 아래에서 장면별로 다시 자세히 봅니다.</p></div></article>
+</div>
+<p class="ds-hint" aria-hidden="true">SCROLL TO DIVE ↓</p>
+</div></div>
+</section>
+
+<!-- 03 HUD -->
+<section id="experience" class="g-sec">
+<div class="g-head g-w">
+<p class="g-no"><b>03</b>HUD</p>
+<div class="g-lead">
+<p>평소에는 탐사 화면 하나로 충분합니다. 암초가 가까워지거나 시간이 부족해질 때만 정보가 더해지고 색이 바뀝니다.</p>
+</div>
+</div>
+<div class="g-grid g-w">
+<figure class="g-tile" id="descent">
+<button class="zoom" data-image="assets/hud_descent_v2.webp" data-caption="하강 HUD. 현재 수심 64m, 목표 수심 150m." aria-label="하강 HUD. 현재 수심 64m, 목표 수심 150m. 확대"><img src="assets/hud_descent_v2.webp" alt="하강 HUD. 현재 수심 64m, 목표 수심 150m." width="2560" height="1440" loading="lazy"><span class="expand" aria-hidden="true">↗</span></button>
+<figcaption><b>하강</b>64 → 150m. 현재 수심과 목표 수심을 같이 보여주고, 목표에 닿으면 심도 유지가 켜집니다.</figcaption>
+</figure>
+<figure class="g-tile" id="caution">
+<button class="zoom" data-image="assets/hud_caution_v2.webp" data-caption="주의 HUD. 전방 암초까지 12m, 앰버색 윤곽과 회피 안내." aria-label="주의 HUD. 전방 암초까지 12m, 앰버색 윤곽과 회피 안내. 확대"><img src="assets/hud_caution_v2.webp" alt="주의 HUD. 전방 암초까지 12m, 앰버색 윤곽과 회피 안내." width="2560" height="1440" loading="lazy"><span class="expand" aria-hidden="true">↗</span></button>
+<figcaption><b class="amber">주의</b>암초 12m. 윤곽을 앰버색으로 따라 그리고 바로 옆에 거리와 피할 방향을 붙였습니다.</figcaption>
+</figure>
+<figure class="g-tile" id="ascent">
+<button class="zoom" data-image="assets/hud_warning_v2.webp" data-caption="시간 경고 HUD. 남은 시간 18분." aria-label="시간 경고 HUD. 남은 시간 18분. 확대"><img src="assets/hud_warning_v2.webp" alt="시간 경고 HUD. 남은 시간 18분." width="2560" height="1440" loading="lazy"><span class="expand" aria-hidden="true">↗</span></button>
+<figcaption><b class="coral">경고</b>남은 시간이 20분 아래로 내려가면 화면이 코랄색으로 바뀝니다. 물리 상승 버튼을 2초 눌러야 올라갑니다.</figcaption>
+</figure>
+<figure class="g-tile">
+<button class="zoom" data-image="assets/hud_ascent_v2.webp" data-caption="상승 HUD. 현재 수심 84m, 수면까지 약 4분." aria-label="상승 HUD. 현재 수심 84m, 수면까지 약 4분. 확대"><img src="assets/hud_ascent_v2.webp" alt="상승 HUD. 현재 수심 84m, 수면까지 약 4분." width="2560" height="1440" loading="lazy"><span class="expand" aria-hidden="true">↗</span></button>
+<figcaption><b>상승</b>84m, 수면까지 약 4분. 올라가는 동안에는 이 두 숫자만 보면 됩니다.</figcaption>
+</figure>
+<figure class="g-tile g-full g-wide">
+<img src="assets/still/view-ascent.webp" alt="수면에 가까워지며 밝아지는 바다와 물고기 떼." width="1920" height="1080" loading="lazy">
+</figure>
+</div>
+</section>
+
+<section class="surface-transition">
+<div class="shell">
+<h2>물 밖으로 나오면<br>기록은 휴대폰에 와 있습니다.</h2>
+<p>잠항 시간, 최대 수심, 암초를 피한 시점이 SUMBI LOG 앱에 남습니다.</p>
+<span class="surface-line"></span>
+</div>
+</section>
+<section class="phone-seq" id="phone-log" aria-label="수면으로 올라와 잠수정에서 나온 뒤 휴대폰으로 기록을 확인하는 장면" style="--steps:6" data-frames="120">
+<!-- 장면 순서(스크롤 0~6): 물속 상승 → 수면 위 잠수정 → 휴대폰 알림 → 오늘 → 타임라인 → 기록.
+     수면 위 장면은 surface.js 가 캔버스로 그린다(잠수정은 assets/submersible.png).
+     실제 영상으로 바꿀 때: ps-sky 캔버스 자리에 <video class="ps-sky" data-scrub ...> 를 넣고 surface.js 의 drawSky 대신 currentTime 을 맞추면 된다. -->
+<div class="ps-track"><div class="ps-stage" data-state="rise">
+<div class="ps-view">
+<div class="ps-bg"><img src="assets/ocean-surface.webp" alt="수면 아래에서 올려다본 빛." loading="lazy"></div>
+<canvas class="ps-sky" role="img" aria-label="물속에서 수면 위로 올라오면 해 질 무렵 잔잔한 바다 위에 투명 돔 잠수정이 떠 있다."></canvas><canvas class="ps-skyb" aria-hidden="true"></canvas>
+<div class="ps-flash" aria-hidden="true"></div>
+<div class="ps-phone"><div class="ps-screen">
+<div class="ps-app" data-i="0"><img src="assets/mobile_today.png" alt="오늘의 잠항 화면." width="780" height="1800" loading="lazy"></div>
+<div class="ps-app" data-i="1"><img src="assets/mobile_timeline.png" alt="잠항 타임라인 화면." width="780" height="1800" loading="lazy"></div>
+<div class="ps-app" data-i="2"><img src="assets/mobile_records.png" alt="나의 기록 화면." width="780" height="1800" loading="lazy"></div>
+<div class="ps-lock" aria-label="잠금 화면 알림: SUMBI LOG, DIVE 03 기록이 저장되었습니다.">
+<p class="lk-time">9:41</p><p class="lk-date">11월 6일</p>
+<div class="lk-notif"><i class="lk-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9q4.5-4 9 0t9 0M3 15q4.5-4 9 0t9 0"/></svg></i><div><p class="lk-head"><b>SUMBI LOG</b><span>지금</span></p><p class="lk-title">DIVE 03 기록이 저장되었습니다</p><p class="lk-body">2시간 19분 · 최대 152 m · 회피 1회</p></div><span class="lk-tap" aria-hidden="true"></span></div>
+<p class="lk-hint">눌러서 기록 보기</p>
+</div>
+</div></div>
+</div>
+<ol class="ds-rail" aria-hidden="true"><li data-state="rise">상승</li><li data-state="surface">부상</li><li data-state="phone">휴대폰</li><li data-state="today">오늘</li><li data-state="timeline">타임라인</li><li data-state="records">기록</li></ol>
+<div class="ds-captions">
+<article class="ds-cap" data-state="rise"><p class="kicker">ASCENT — LAST 4 MIN</p><h3>수면까지<br>마지막 4분.</h3><p>위로 올라갈수록 바다가 밝아집니다.</p></article>
+<article class="ds-cap" data-state="surface"><p class="kicker">BACK ON SURFACE</p><h3>02:19, 수면 부상.</h3><p>잠수정이 수면 위로 올라오면 잠항이 끝나고, 기록은 자동으로 저장됩니다.</p></article>
+<article class="ds-cap" data-state="phone"><p class="kicker">AFTER THE DIVE</p><h3>조종석에서 나와<br>휴대폰을 확인합니다.</h3><p>기록이 저장됐다는 알림이 와 있습니다. 누르면 방금 한 잠항이 열립니다.</p></article>
+<article class="ds-cap" data-state="today"><p class="kicker">01 — 오늘의 잠항</p><h3>오늘 잠항 요약.</h3><p>맨 위에 잠항 시간과 사용량을 두고, 수심·탑승·회피·관측 기록은 카드로 나눴습니다.</p><ol class="ds-flow"><li><span>잠항 시간</span>2시간 19분 · 사용 93%</li><li><span>최대 수심</span>152m</li><li><span>탑승 · 회피</span>승객 4명 · 회피 1회</li></ol></article>
+<article class="ds-cap" data-state="timeline"><p class="kicker">02 — 잠항 타임라인</p><h3>앞에서 본 장면이<br>시간순으로 남습니다.</h3><p>위에는 수심 그래프, 아래에는 시간별 사건 목록을 두었습니다.</p><ol class="ds-flow"><li><span>00:14</span>목표 수심 150m</li><li><span>00:48</span>암초 12m</li><li><span>02:12</span>시간 경고 후 상승</li></ol></article>
+<article class="ds-cap" data-state="records"><p class="kicker">03 — 나의 기록</p><h3>지금까지의 누적 기록.</h3><p>누적 통계, 운항 기록, 달성 목표를 따로 묶었습니다.</p><ol class="ds-flow"><li><span>행동 · 조건</span>오늘의 잠항 → 기록 자세히 선택</li><li><span>화면 변화</span>수심 차트와 사건 타임라인 확인</li><li><span>결과</span>나의 기록에서 누적 변화 확인</li></ol></article>
+</div>
+</div></div>
+</section>
+
+<!-- 04 모바일 -->
+<section id="mobile" class="g-sec">
+<div class="g-head g-w">
+<p class="g-no"><b>04</b>SUMBI LOG</p>
+<div class="g-lead">
+<p>HUD와 같은 색을 쓰고, 어두운 바탕 위에 한 단계 밝은 카드로 묶었습니다. 작은 화면이라 본문과 라벨은 14px 아래로 내리지 않았습니다.</p>
+</div>
+</div>
+<div class="g-grid g-w">
+<div class="g-tile g-full g-phones">
+<button class="zoom" data-image="assets/mobile_today.png" data-caption="오늘의 잠항. 맨 위에 잠항 시간과 사용량, 아래에 수심·탑승·회피·관측 카드." aria-label="오늘의 잠항 화면 확대"><img src="assets/mobile_today.png" alt="오늘의 잠항 화면. 맨 위에 잠항 시간과 사용량, 아래에 수심·탑승·회피·관측 카드." width="780" height="1800" loading="lazy"></button>
+<button class="zoom" data-image="assets/mobile_timeline.png" data-caption="잠항 타임라인. 위에 수심 그래프, 아래에 시간별 사건 목록." aria-label="잠항 타임라인 화면 확대"><img src="assets/mobile_timeline.png" alt="잠항 타임라인 화면. 위에 수심 그래프, 아래에 시간별 사건 목록." width="780" height="1800" loading="lazy"></button>
+<button class="zoom" data-image="assets/mobile_records.png" data-caption="나의 기록. 누적 통계, 운항 기록, 달성 목표." aria-label="나의 기록 화면 확대"><img src="assets/mobile_records.png" alt="나의 기록 화면. 누적 통계, 운항 기록, 달성 목표." width="780" height="1800" loading="lazy"></button>
+</div>
+<ol class="g-keys g-full">
+<li><b>1</b>오늘의 잠항<span>잠항 시간과 사용량을 맨 위에, 나머지는 카드로</span></li>
+<li><b>2</b>잠항 타임라인<span>수심 그래프 아래로 시간별 사건</span></li>
+<li><b>3</b>나의 기록<span>누적 통계, 운항 기록, 달성 목표</span></li>
+</ol>
+</div>
+</section>
+
+<section class="g-end">
+<img src="assets/still/surface-sub.webp" alt="해 질 무렵 잔잔한 바다 위에 떠 있는 투명 돔 잠수정." width="1920" height="1080" loading="lazy">
+<div class="g-w">
+<p class="g-end-mark">SUMBI</p>
+<p>빛의 링 · HUD · 조종기 · SUMBI LOG</p>
+</div>
+</section>
+
+<footer class="footer shell">
+<a href="#top" class="wordmark">SUMBI</a>
+<p>신유진 · 인터랙션 디자인<br><span>프로젝트에서 정한 시나리오 수치와 화면으로 만든 디자인 기획안</span></p>
+<a href="#top">맨 위로 ↑</a>
+</footer>
+</main>
+<dialog id="image-viewer" aria-label="화면 확대 보기"><button class="close-viewer" aria-label="확대 화면 닫기">닫기 ×</button><div class="viewer-content"><img alt=""><p></p></div></dialog>
+<script src="app.js"></script>
+<script src="dive.js"></script>
+<script src="surface.js"></script>
+</body>
+</html>

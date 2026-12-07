@@ -372,7 +372,54 @@
       });
       main.querySelector('[data-work-count]').textContent = `${String(count).padStart(2, '0')} PROJECT${count === 1 ? '' : 'S'}`;
     }, { signal: controller.signal }));
-    return () => controller.abort();
+    const cleanView = setupWorkView(cards);
+    return () => { controller.abort(); cleanView(); };
+  }
+  /* 이미지 보기 / 리스트 보기 전환 + 리스트에서 호버하면 썸네일이 커서를 따라온다 */
+  function setupWorkView(cards) {
+    const grid = main.querySelector('#project-grid');
+    const viewButtons = [...main.querySelectorAll('[data-work-view]')];
+    if (!grid || !viewButtons.length) return () => {};
+    const controller = new AbortController();
+    const signal = controller.signal;
+    const preview = document.createElement('div');
+    preview.className = 'list-preview';
+    preview.setAttribute('aria-hidden', 'true');
+    preview.innerHTML = '<img alt="">';
+    document.body.appendChild(preview);
+    const previewImg = preview.firstChild;
+    let x = innerWidth / 2, y = innerHeight / 2, px = x, py = y, frame = 0;
+    const tick = () => {
+      px += (x - px) * .18; py += (y - py) * .18;
+      preview.style.transform = `translate3d(${px}px,${py}px,0) translate(-50%,calc(-100% - 18px))`;
+      frame = Math.abs(x - px) + Math.abs(y - py) > .5 ? requestAnimationFrame(tick) : 0;
+    };
+    const setView = view => {
+      grid.classList.toggle('is-list', view === 'list');
+      viewButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.workView === view)));
+      if (view !== 'list') preview.classList.remove('is-on');
+      try { localStorage.setItem('work-view', view); } catch (e) {}
+    };
+    let saved = 'grid';
+    try { saved = localStorage.getItem('work-view') || 'grid'; } catch (e) {}
+    setView(saved);
+    viewButtons.forEach(b => b.addEventListener('click', () => setView(b.dataset.workView), { signal }));
+    cards.forEach(card => {
+      const img = card.querySelector('.project-media img');
+      card.addEventListener('pointerenter', event => {
+        if (!grid.classList.contains('is-list') || event.pointerType === 'touch' || !img) return;
+        if (!preview.classList.contains('is-on')) { px = x = event.clientX; py = y = event.clientY; }
+        previewImg.src = img.currentSrc || img.src;
+        preview.style.setProperty('--r', getComputedStyle(card).getPropertyValue('--r') || 1.5);
+        preview.classList.add('is-on');
+      }, { signal });
+      card.addEventListener('pointerleave', () => preview.classList.remove('is-on'), { signal });
+    });
+    grid.addEventListener('pointermove', event => {
+      x = event.clientX; y = event.clientY;
+      if (!frame) frame = requestAnimationFrame(tick);
+    }, { signal });
+    return () => { controller.abort(); cancelAnimationFrame(frame); preview.remove(); };
   }
   function initPage() {
     const cleanPlay = setupPlayground();

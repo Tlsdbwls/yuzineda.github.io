@@ -1,0 +1,34 @@
+/* 수면 부상 → 휴대폰: 수면 위 장면(캔버스) · 잠금화면 알림. styles.css · dive.css 다음에 불러온다. */
+.phone-seq [data-state="rise"],.phone-seq [data-state="surface"],.phone-seq [data-state="timeline"]{--c:var(--sky)}
+.ps-sky{position:absolute;inset:0;width:100%;height:100%;opacity:0;will-change:opacity,filter}
+.ps-view::after{z-index:1}
+.ps-flash{z-index:2}
+.ps-phone{z-index:3}
+.ps-screen{container-type:size}
+/* 잠금화면 */
+.ps-lock{position:absolute;inset:0;z-index:2;font-family:SumbiHUD,Pretendard,'Noto Sans KR',sans-serif;color:#f3f8fa;text-align:center;will-change:opacity,transform;overflow:hidden}
+.ps-lock::before{content:"";position:absolute;inset:-6%;background:#06202e url('assets/ocean-rays.webp') 40% 0/cover;filter:blur(3px) brightness(.7) saturate(1.1)}
+.ps-lock>*{position:relative}
+.lk-time{font-weight:300;font-size:23cqw;line-height:1;letter-spacing:-.02em;margin-top:15cqh;font-variant-numeric:tabular-nums}
+.lk-date{font-size:4.6cqw;margin-top:2.4cqw;color:#d9e8ee}
+.lk-notif{position:relative;display:grid;grid-template-columns:auto 1fr;gap:3cqw;align-items:start;text-align:left;margin:9cqh 4cqw 0;padding:3.6cqw;border-radius:5cqw;background:#0e2c3acc;border:1px solid #9fe8ff2e;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 2cqw 6cqw #0006;overflow:hidden}
+.lk-icon{display:grid;place-items:center;width:9.5cqw;height:9.5cqw;border-radius:2.4cqw;background:#7cf2d2}
+.lk-icon svg{width:70%;height:70%;fill:none;stroke:#063028;stroke-width:2.4;stroke-linecap:round}
+.lk-head{display:flex;justify-content:space-between;font-size:3.4cqw;color:#c0d1da;letter-spacing:.04em}
+.lk-head b{font-weight:600;color:#e4f1f5}
+.lk-title{font-size:4.3cqw;font-weight:600;line-height:1.35;margin-top:.8cqw}
+.lk-body{font-size:3.7cqw;color:#c0d1da;margin-top:.6cqw}
+.lk-tap{position:absolute;left:50%;top:50%;width:40cqw;height:40cqw;margin:-20cqw 0 0 -20cqw;border-radius:50%;background:#ffffff40;opacity:0;transform:scale(.2);pointer-events:none}
+.lk-hint{position:absolute;left:0;right:0;bottom:6cqh;font-size:3.6cqw;color:#c0d1dacc;letter-spacing:.06em}
+/* 12/01 성능: 움직이는 배경 위의 backdrop-filter 블러와 매 프레임 바뀌는 filter를 없앰.
+   흐린 배경은 한 번 찍어 둔 사본(.ps-skyb)에 고정 블러를 걸고 opacity로만 섞음. */
+.ps-sky{will-change:opacity}
+.ps-skyb{position:absolute;inset:0;width:100%;height:100%;opacity:0;filter:blur(7px) brightness(.62);will-change:opacity;pointer-events:none}
+.ps-bg{will-change:transform}
+.ps-bg img{filter:brightness(1.4)}
+.ps-bg::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);will-change:opacity}
+.ps-flash{will-change:opacity}
+.phone-seq .ds-cap{-webkit-backdrop-filter:none;backdrop-filter:none;background:#04141ef0}
+.phone-seq .ds-rail{-webkit-backdrop-filter:none;backdrop-filter:none;background:#04141ed9}
+.lk-notif{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0e2c3aeb}
+@media print{.ps-sky,.ps-skyb,.ps-lock{display:none}}
