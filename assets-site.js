@@ -375,12 +375,109 @@
     const cleanView = setupWorkView(cards);
     return () => { controller.abort(); cleanView(); };
   }
+  /* 이미지 보기 호버 미리보기
+     - 이미지 과제: 2.4초마다 과제 이미지가 옆으로 넘어간다
+     - 영상 과제: 영상이 소리 없이 재생된다 */
+  const PREVIEW_BASE = '/yuzineda.github.io/assets-projects-';
+  const PREVIEWS = {
+    'work-g-shock.html': { slides: [['g-shock-symbol-board'], ['g-shock-color-system'], ['g-shock-social-feed'], ['g-shock-social-stories'], ['g-shock-poster-mockup']] },
+    'work-compass.html': { slides: [['compass-explore', 'compass-home', 'compass-emotion'], ['compass-emotion-reason', 'compass-reflection', 'compass-small-action'], ['compass-map', 'compass-basecamp', 'compass-growth-record'], ['compass-rabbit-expressions']] },
+    'work-mission.html': { slides: [['sumbi-main'], ['sumbi-warning'], ['sumbi-insight']] },
+    'work-ssg.html': { slides: [['ssg-shopping-icons', 'ssg-category-icons']], stack: true },
+    'work-crossy-road.html': { video: PREVIEW_BASE + 'crossy-road-film.mp4' },
+    'work-off.html': { youtube: 'WvPcUcpDZMQ' }
+  };
+  function setupHoverPreview(cards, grid, signal) {
+    const canHover = matchMedia('(hover: hover) and (min-width: 701px)');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    cards.forEach(card => {
+      const link = card.querySelector('.project-link');
+      const media = card.querySelector('.project-media');
+      const key = (link?.getAttribute('href') || '').split('/').pop();
+      const config = PREVIEWS[key];
+      if (!media || !config) return;
+      let timer = 0, index = 0, track = null, layer = null, video = null, frame = null;
+
+      const buildSlides = () => {
+        if (track) return;
+        layer = document.createElement('div');
+        layer.className = 'hover-preview';
+        layer.setAttribute('aria-hidden', 'true');
+        track = document.createElement('div');
+        track.className = 'hover-track';
+        const first = media.querySelector('img');
+        const slides = [[first.currentSrc || first.src, true], ...config.slides];
+        slides.forEach(group => {
+          const slide = document.createElement('div');
+          const isCover = group[1] === true;
+          const items = isCover ? [group[0]] : group;
+          slide.className = 'hover-slide' + (items.length > 1 ? ' is-group' : '') + (config.stack && !isCover ? ' is-stack' : '');
+          items.forEach(name => {
+            const img = document.createElement('img');
+            img.alt = ''; img.decoding = 'async';
+            img.src = isCover ? name : PREVIEW_BASE + name + '.webp';
+            slide.appendChild(img);
+          });
+          track.appendChild(slide);
+        });
+        layer.appendChild(track);
+        media.appendChild(layer);
+      };
+      const show = n => { index = n; track.style.transform = `translateX(${-100 * n}%)`; };
+      const startSlides = () => {
+        buildSlides();
+        const total = track.children.length;
+        clearInterval(timer);
+        timer = setInterval(() => show((index + 1) % total), 2400);
+      };
+      const startVideo = () => {
+        if (!layer) {
+          layer = document.createElement('div');
+          layer.className = 'hover-preview hover-film';
+          layer.setAttribute('aria-hidden', 'true');
+          media.appendChild(layer);
+        }
+        if (config.video) {
+          if (!video) {
+            video = document.createElement('video');
+            video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'none';
+            video.src = config.video;
+            video.addEventListener('playing', () => layer.classList.add('is-playing'));
+            layer.appendChild(video);
+          }
+          video.play().catch(() => {});
+        } else if (config.youtube && !frame) {
+          frame = document.createElement('iframe');
+          frame.src = `https://www.youtube-nocookie.com/embed/${config.youtube}?autoplay=1&mute=1&controls=0&loop=1&playlist=${config.youtube}&playsinline=1&rel=0&modestbranding=1&disablekb=1`;
+          frame.allow = 'autoplay; encrypted-media';
+          frame.tabIndex = -1;
+          frame.title = '';
+          frame.addEventListener('load', () => setTimeout(() => layer?.classList.add('is-playing'), 700));
+          layer.appendChild(frame);
+        }
+      };
+      const stop = () => {
+        clearInterval(timer); timer = 0;
+        if (track) show(0);
+        if (layer && (config.video || config.youtube)) layer.classList.remove('is-playing');
+        if (video) video.pause();
+        if (frame) { frame.remove(); frame = null; }
+      };
+      link.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'touch' || !canHover.matches || reduce.matches || grid.classList.contains('is-list')) return;
+        if (config.slides) startSlides(); else startVideo();
+      }, { signal });
+      link.addEventListener('pointerleave', stop, { signal });
+      signal.addEventListener('abort', stop);
+    });
+  }
   /* 이미지 보기 / 리스트 보기 전환 + 리스트에서 호버하면 썸네일이 커서를 따라온다 */
   function setupWorkView(cards) {
     const grid = main.querySelector('#project-grid');
     const viewButtons = [...main.querySelectorAll('[data-work-view]')];
     if (!grid || !viewButtons.length) return () => {};
     const controller = new AbortController();
+    setupHoverPreview(cards, grid, controller.signal);
     const signal = controller.signal;
     const preview = document.createElement('div');
     preview.className = 'list-preview';

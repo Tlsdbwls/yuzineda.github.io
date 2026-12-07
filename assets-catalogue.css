@@ -198,3 +198,21 @@
  .source-project .project-links{margin-top:22px}
 }
 @media(max-width:1000px){.source-project>.project-cover{margin:0 var(--gutter);aspect-ratio:auto}}
+
+
+/* ---- 이미지 보기 호버 미리보기 : 과제 이미지 슬라이드 / 영상 재생 ---- */
+.hover-preview{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;border-radius:inherit}
+.hover-track{display:flex;height:100%;transition:transform .9s cubic-bezier(.65,0,.2,1)}
+.hover-slide{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--project-color)}
+.hover-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.hover-slide.is-group{gap:4%;padding:5% 8%}
+.hover-slide.is-group img{width:auto;max-width:30%;height:100%;object-fit:contain;border-radius:8px}
+.hover-slide.is-stack{flex-direction:column;gap:8%;padding:8%}
+.hover-slide.is-stack img{width:100%;max-width:none;height:auto;max-height:40%;object-fit:contain}
+.hover-film{background:#111;opacity:0;transition:opacity .5s ease}
+.hover-film.is-playing{opacity:1}
+.hover-film video{width:100%;height:100%;object-fit:cover;display:block}
+.hover-film iframe{position:absolute;top:50%;left:50%;width:max(100%,calc(var(--media-h,100%) * 1.7778));height:max(100%,56.25cqw);border:0;transform:translate(-50%,-50%)}
+.project-grid .project-media{container-type:size}
+.hover-film iframe{width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw)}
+.project-grid.is-list .hover-preview{display:none}
