@@ -396,7 +396,7 @@
       const key = (link?.getAttribute('href') || '').split('/').pop();
       const config = PREVIEWS[key];
       if (!media || !config) return;
-      let timer = 0, index = 0, track = null, layer = null, video = null, frame = null;
+      let timer = 0, kick = 0, index = 0, track = null, layer = null, video = null, frame = null;
 
       const buildSlides = () => {
         if (track) return;
@@ -422,13 +422,15 @@
         });
         layer.appendChild(track);
         media.appendChild(layer);
+        layer.classList.add("is-fresh");
+        requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.remove("is-fresh")));
       };
       const show = n => { index = n; track.style.transform = `translateX(${-100 * n}%)`; };
       const startSlides = () => {
         buildSlides();
         const total = track.children.length;
-        clearInterval(timer);
-        timer = setInterval(() => show((index + 1) % total), 2400);
+        clearInterval(timer); clearTimeout(kick);
+        kick = setTimeout(() => { show(1 % total); timer = setInterval(() => show((index + 1) % total), 1800); }, 600);
       };
       const startVideo = () => {
         if (!layer) {
@@ -457,7 +459,7 @@
         }
       };
       const stop = () => {
-        clearInterval(timer); timer = 0;
+        clearInterval(timer); clearTimeout(kick); timer = 0;
         if (track) show(0);
         if (layer && (config.video || config.youtube)) layer.classList.remove('is-playing');
         if (video) video.pause();
