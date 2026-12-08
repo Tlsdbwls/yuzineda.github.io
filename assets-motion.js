@@ -44,14 +44,14 @@
  }
  function mountAbout(main){
   const about=main.querySelector('.about-section');if(!about)return()=>{};
-  const controller=new AbortController(),opt={signal:controller.signal},lens=document.createElement('div');lens.className='about-lens';lens.setAttribute('aria-hidden','true');lens.inert=true;lens.innerHTML='<span class="lens-handle"></span><span class="lens-ring"></span><span class="lens-glass"><span class="lens-world"></span></span><span class="lens-tag">1.8×</span>';
-  const world=lens.querySelector('.lens-world'),copy=cloneOf(about),symbol=about.querySelector('.about-symbol svg'),copySymbol=copy.querySelector('.about-symbol svg');world.append(copy);document.body.append(lens);let point=null,frame=0,disposed=false,width=0;
+  const controller=new AbortController(),opt={signal:controller.signal},lens=document.createElement('div');lens.className='about-lens';lens.setAttribute('aria-hidden','true');lens.inert=true;lens.innerHTML='<span class="lens-handle"></span><span class="lens-ring"></span><span class="lens-glass"><span class="lens-world"></span></span>';
+  const world=lens.querySelector('.lens-world'),copy=cloneOf(about),symbol=about.querySelector('.about-symbol svg'),copySymbol=copy.querySelector('.about-symbol svg');world.append(copy);document.body.append(lens);const stopLens=window.PortfolioSculptures?.mountLens?.(lens)||(()=>{});let point=null,frame=0,disposed=false,width=0;
   function hide(){point=null;lens.classList.remove('is-active');document.body.classList.remove('is-magnifying');cancelAnimationFrame(frame);frame=0;}
   function draw(){frame=0;if(!point||disposed)return;const r=about.getBoundingClientRect(),size=lens.offsetWidth,g=lens.querySelector('.lens-glass'),x=clamp(point.x,size/2+6,innerWidth-size/2-6),y=clamp(point.y,size/2+6,innerHeight-size/2-6);if(width!==r.width){width=r.width;copy.style.width=r.width+'px';world.style.width=r.width+'px';world.style.height=r.height+'px';}lens.style.transform=`translate3d(${x-size/2}px,${y-size/2}px,0)`;world.style.transform=`translate3d(${g.clientWidth/2-(point.x-r.left)*1.8}px,${g.clientHeight/2-(point.y-r.top)*1.8}px,0) scale(1.8)`;copySymbol.style.transform=getComputedStyle(symbol).transform;frame=requestAnimationFrame(draw);}
   about.addEventListener('pointermove',e=>{if(!fine.matches||e.pointerType==='touch'||innerWidth<=700)return;const target=e.target.closest('p,h2,h3,.practice-list,.about-symbol,.about-aside');if(!target){hide();return;}point={x:e.clientX,y:e.clientY};lens.classList.add('is-active');document.body.classList.add('is-magnifying');if(!frame)frame=requestAnimationFrame(draw);},{...opt,passive:true});
   about.addEventListener('pointerleave',hide,opt);addEventListener('scroll',hide,{...opt,passive:true});document.addEventListener('keydown',hide,opt);document.addEventListener('visibilitychange',hide,opt);fine.addEventListener('change',hide,opt);
   const observer=new IntersectionObserver(entries=>{about.classList.toggle('about-in-view',entries[0].isIntersecting);if(!entries[0].isIntersecting)hide();});observer.observe(about);
-  return()=>{disposed=true;hide();controller.abort();observer.disconnect();lens.remove();};
+  return()=>{disposed=true;hide();controller.abort();observer.disconnect();stopLens();lens.remove();};
  }
  function mount(main){const a=mountHero(main),b=mountAbout(main);return()=>{a();b();};}
  function start(goHome){
